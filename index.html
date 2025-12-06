@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV – Diego Fermín Madrid Escamilla</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card-bg: #ffffff;
+      --accent: #2563eb;
+      --text-main: #1f2933;
+      --text-muted: #6b7280;
+      --border-soft: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    header {
+      background: var(--card-bg);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .lang-toggle {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+    }
+
+    .lang-button {
+      border: 1px solid var(--border-soft);
+      background: #e5edff;
+      color: #1d3a8a;
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .header-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .name {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .title {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .contact span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .contact a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+    }
+
+    section {
+      background: var(--card-bg);
+      border-radius: 1rem;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+      margin-bottom: 1rem;
+    }
+
+    h2.section-title {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+    }
+
+    .chip {
+      background: #e5edff;
+      color: #1d3a8a;
+      border-radius: 999px;
+      padding: 0.15rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .experience-item {
+      margin-bottom: 1.1rem;
+    }
+
+    .experience-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-role {
+      font-weight: 600;
+    }
+
+    .exp-company {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .exp-dates {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .exp-bullets {
+      margin-left: 1rem;
+      margin-top: 0.25rem;
+      font-size: 0.9rem;
+    }
+
+    .exp-bullets li {
+      margin-bottom: 0.2rem;
+    }
+
+    .subtle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .two-col-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.25rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .edu-item {
+      margin-bottom: 0.7rem;
+    }
+
+    .edu-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .edu-inst {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .tagline {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (min-width: 720px) {
+      header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .header-main {
+        flex: 2;
+      }
+
+      .header-side {
+        flex: 1;
+        align-items: flex-end;
+        text-align: right;
+      }
+
+      main {
+        grid-template-columns: 1.3fr 0.9fr;
+      }
+
+      .two-col-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 1rem;
+      }
+
+      header {
+        padding: 1.1rem;
+      }
+
+      section {
+        padding: 1rem 1.1rem;
+      }
+
+      .name {
+        font-size: 1.6rem;
+      }
+
+      main {
+        display: block;
+      }
+
+      .lang-toggle {
+        position: static;
+        align-self: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- CV en Español -->
+    <div id="cv-es">
+      <header>
+        <div class="lang-toggle">
+          <button class="lang-button" id="langSwitchEs">EN</button>
+        </div>
+        <div class="header-main">
+          <div class="title">Desarrollador Oracle / Big Data / DBA Jr</div>
+          <div class="name">Diego Fermín Madrid Escamilla</div>
+          <p class="tagline">
+            Desarrollador de bases de datos y Big Data con experiencia en PL/SQL, ETL y administración de
+            datos en entornos empresariales. Enfocado en rendimiento, calidad de datos y automatización
+            de procesos. Recientemente desempeñé el rol de DBA Jr en Xira, administrando entornos
+            productivos en la nube, apoyándome constantemente en herramientas de IA generativa (como
+            ChatGPT) para investigar, validar y documentar soluciones.
+          </p>
+        </div>
+        <div class="header-side">
+          <div class="contact">
+            <span>📧 <a href="mailto:dmadrid_88@hotmail.com">dmadrid_88@hotmail.com</a></span>
+            <span>📱 <a href="tel:+525565090439">55 6509 0439</a></span>
+            <span>📍 Los Reyes La Paz, Estado de México</span>
+          </div>
+          <div class="subtle" style="margin-top:0.4rem;font-size:0.8rem;">
+            Nacido el 10/03/1988
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- Columna izquierda: experiencia -->
+        <div>
+          <section id="experiencia">
+            <h2 class="section-title">Experiencia</h2>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">DBA Junior / Desarrollador de Bases de Datos</div>
+                <div class="exp-company">Xira (proyecto Voicebot) · Ciudad de México (Remoto)</div>
+                <div class="exp-dates">17 septiembre 2025 – 28 noviembre 2025</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Administración de bases de datos PostgreSQL y MySQL en Amazon RDS para múltiples
+                    clientes (Bancoppel, Nissan, Afirme, entre otros).</li>
+                <li>Optimización de consultas y creación de índices, particiones y planes de mantenimiento
+                    para tablas de alto volumen (CDRs, intentos de llamadas, clientes, tipificaciones).</li>
+                <li>Diseño y ejecución de estrategias de truncado controlado, reinicio de secuencias y
+                    movimientos de datos entre esquemas y ambientes (dev, QA, producción).</li>
+                <li>Soporte a cargas masivas desde archivos CSV / flat files (Asterisk CDR) mediante
+                    scripts en shell/PowerShell, <code>psql</code>, <code>COPY</code> y herramientas como DBeaver.</li>
+                <li>Uso intensivo de herramientas de IA generativa (principalmente ChatGPT) para
+                    investigación, diagnóstico de problemas, generación de scripts y documentación
+                    técnica, manteniendo criterio propio en la validación de soluciones.</li>
+                <li>Documentación de procesos, elaboración de queries para dashboards (Tableau / Power BI)
+                    y apoyo en el análisis de performance (pg_stat_statements, planes de ejecución).</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Programador Big Data Jr</div>
+                <div class="exp-company">Telefónica · Ciudad de México</div>
+                <div class="exp-dates">noviembre 2024 – abril 2025</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Desarrollo y optimización de scripts HiveQL para procesamiento y transformación de datos.</li>
+                <li>Automatización de procesos ETL en Bash sobre Linux Red Hat.</li>
+                <li>Programación de flujos de trabajo con Control-M.</li>
+                <li>Diagnóstico y optimización de trabajos Hive para mejorar rendimiento.</li>
+                <li>Generación de reportes y tablas resumen a partir de datos crudos en HDFS.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Desarrollador PL/SQL</div>
+                <div class="exp-company">Babel – MMC/Cardif · Ciudad de México</div>
+                <div class="exp-dates">julio 2024 – septiembre 2024</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Desarrollo de paquetes, procedimientos y funciones PL/SQL para proyectos de migración.</li>
+                <li>Optimización de consultas y cursores para mejorar tiempos de respuesta.</li>
+                <li>Diseño de estructuras de tablas, índices, particiones y restricciones.</li>
+                <li>Desarrollo de scripts en Python (SQLAlchemy) para integración con bases de datos.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Desarrollador PL/SQL</div>
+                <div class="exp-company">Minsait – Santander · Ciudad de México</div>
+                <div class="exp-dates">noviembre 2023 – mayo 2024</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Automatización de procesos backend con PL/SQL para áreas operativas.</li>
+                <li>Consolidación de información desde diversas fuentes y ajuste de estructuras de BD.</li>
+                <li>Mantenimiento y mejora de código PL/SQL en múltiples ambientes.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Desarrollador PL/SQL Freelance</div>
+                <div class="exp-company">Grupo Spaccio · Ciudad de México</div>
+                <div class="exp-dates">febrero 2023 – agosto 2023</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Diseño de una solución de base de datos completa para la gestión de stands.</li>
+                <li>Limpieza y migración de datos de clientes y productos.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Desarrollador de Bases de Datos</div>
+                <div class="exp-company">AgileThought – Cigna · Ciudad de México</div>
+                <div class="exp-dates">enero 2021 – noviembre 2022</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Migración de Oracle Forms 11g a 12c y mantenimiento de código PL/SQL.</li>
+                <li>Pruebas unitarias, regresión UAT y documentación técnica.</li>
+                <li>Capacitación de compañeros y soporte en ambientes múltiples.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Desarrollador de Bases de Datos</div>
+                <div class="exp-company">Lataval – Telcel · Ciudad de México</div>
+                <div class="exp-dates">agosto 2020 – diciembre 2020</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Desarrollo de soluciones PL/SQL para migración y limpieza de datos.</li>
+                <li>Interacción con usuarios para recopilar requisitos y validar procesos.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Desarrollador de Bases de Datos Jr</div>
+                <div class="exp-company">Experis – IBM Mapfre · Ciudad de México</div>
+                <div class="exp-dates">octubre 2017 – febrero 2020</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Soporte a aplicaciones mediante resolución de tickets de segundo nivel.</li>
+                <li>Análisis funcional y desarrollo de nuevas funcionalidades.</li>
+                <li>Documentación y ejecución de planes de prueba para despliegues.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Tester Manual</div>
+                <div class="exp-company">Kryteria – Capgemini – Element · Ciudad de México</div>
+                <div class="exp-dates">marzo 2017 – abril 2017</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Ejecución de matrices de prueba basadas en reglas de negocio.</li>
+                <li>Validación de datos y reporte de errores.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Tester Integrador de Datos</div>
+                <div class="exp-company">GIN – Telcel · Ciudad de México</div>
+                <div class="exp-dates">octubre 2015 – mayo 2016</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Creación y ejecución de matrices de prueba de integración.</li>
+                <li>Análisis técnico de impacto de cambios y documentación de resultados.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <!-- Columna derecha: habilidades, formación, etc. -->
+        <div>
+          <section id="competencias">
+            <h2 class="section-title">Competencias Técnicas</h2>
+            <div><strong>Base de datos &amp; SQL</strong></div>
+            <div class="chip-row">
+              <span class="chip">PL/SQL</span>
+              <span class="chip">Oracle 11g/12c/19c</span>
+              <span class="chip">PostgreSQL</span>
+              <span class="chip">MySQL</span>
+              <span class="chip">MongoDB</span>
+            </div>
+
+            <div style="margin-top:0.75rem;"><strong>Big Data &amp; ETL</strong></div>
+            <div class="chip-row">
+              <span class="chip">Apache Hive</span>
+              <span class="chip">Hadoop</span>
+              <span class="chip">ETL &amp; migración de datos</span>
+              <span class="chip">Control-M</span>
+            </div>
+
+            <div style="margin-top:0.75rem;"><strong>Sistemas &amp; Scripting</strong></div>
+            <div class="chip-row">
+              <span class="chip">Linux (Red Hat, Debian, Ubuntu)</span>
+              <span class="chip">Bash</span>
+              <span class="chip">Shell scripting</span>
+              <span class="chip">PowerShell</span>
+            </div>
+
+            <div style="margin-top:0.75rem;"><strong>Herramientas</strong></div>
+            <div class="chip-row">
+              <span class="chip">SQL Developer</span>
+              <span class="chip">DBeaver</span>
+              <span class="chip">Toad</span>
+              <span class="chip">Git / GitHub</span>
+              <span class="chip">Jira / Confluence</span>
+            </div>
+
+            <div style="margin-top:0.75rem;"><strong>Testing &amp; Calidad</strong></div>
+            <div class="chip-row">
+              <span class="chip">Pruebas unitarias</span>
+              <span class="chip">Pruebas UAT</span>
+              <span class="chip">Matrices de prueba</span>
+            </div>
+          </section>
+
+          <section id="idiomas">
+            <h2 class="section-title">Idiomas</h2>
+            <div class="two-col-list">
+              <div><strong>Español:</strong> Nativo</div>
+              <div><strong>Inglés:</strong> Intermedio–avanzado (B1–B2)</div>
+              <div><strong>Alemán:</strong> En aprendizaje (autodidacta)</div>
+            </div>
+          </section>
+
+          <section id="formacion">
+            <h2 class="section-title">Formación</h2>
+            <div class="edu-item">
+              <div class="edu-title">Ingeniería en Informática (50% de créditos)</div>
+              <div class="edu-inst">Instituto Politécnico Nacional – UPIICSA · Ciudad de México</div>
+            </div>
+          </section>
+
+          <section id="extra">
+            <h2 class="section-title">Actividades Extracurriculares</h2>
+            <ul class="exp-bullets">
+              <li>Interés activo en Inteligencia Artificial; en búsqueda de certificación en IA generativa.</li>
+              <li>Cursando Big Data y Spark con Python orientado a ingeniería de datos.</li>
+              <li>Aprendizaje autodidacta de alemán.</li>
+              <li>Uso constante de IA generativa (ChatGPT) como apoyo para documentación, diseño de
+                  consultas, optimización y aprendizaje continuo.</li>
+            </ul>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- CV en Inglés -->
+    <div id="cv-en" class="hidden">
+      <header>
+        <div class="lang-toggle">
+          <button class="lang-button" id="langSwitchEn">ES</button>
+        </div>
+        <div class="header-main">
+          <div class="title">Oracle Developer / Big Data / Junior DBA</div>
+          <div class="name">Diego Fermín Madrid Escamilla</div>
+          <p class="tagline">
+            Database and Big Data developer with experience in PL/SQL, ETL and data administration in
+            enterprise environments. Focused on performance, data quality and process automation.
+            Recently worked as a Junior DBA at Xira, managing cloud-based production environments and
+            relying heavily on generative AI tools (such as ChatGPT) to research, troubleshoot and
+            document technical solutions.
+          </p>
+        </div>
+        <div class="header-side">
+          <div class="contact">
+            <span>📧 <a href="mailto:dmadrid_88@hotmail.com">dmadrid_88@hotmail.com</a></span>
+            <span>📱 <a href="tel:+525565090439">+52 55 6509 0439</a></span>
+            <span>📍 Los Reyes La Paz, State of Mexico, Mexico</span>
+          </div>
+          <div class="subtle" style="margin-top:0.4rem;font-size:0.8rem;">
+            Born on 10/03/1988
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- Left column: Experience -->
+        <div>
+          <section>
+            <h2 class="section-title">Experience</h2>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Junior DBA / Database Developer</div>
+                <div class="exp-company">Xira (Voicebot project) · Mexico City (Remote)</div>
+                <div class="exp-dates">September 17, 2025 – November 28, 2025</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Managed PostgreSQL and MySQL databases on Amazon RDS for multiple clients
+                    (Bancoppel, Nissan, Afirme and others).</li>
+                <li>Optimized queries and created indexes, partitions and maintenance plans for
+                    high–volume tables (CDRs, call attempts, customers, typifications).</li>
+                <li>Designed and executed controlled truncation strategies, sequence resets and data
+                    movements across schemas and environments (dev, QA, production).</li>
+                <li>Supported massive data loads from CSV / flat files (Asterisk CDR) using shell/PowerShell
+                    scripts, <code>psql</code>, <code>COPY</code> and tools such as DBeaver.</li>
+                <li>Extensively used generative AI tools (mainly ChatGPT) to research issues, generate
+                    scripts, propose fixes and produce technical documentation, always validating and
+                    adapting the results based on business rules.</li>
+                <li>Documented processes, wrote SQL queries to feed dashboards (Tableau / Power BI) and
+                    contributed to performance analysis (pg_stat_statements, execution plans).</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Big Data Developer Jr</div>
+                <div class="exp-company">Telefónica · Mexico City</div>
+                <div class="exp-dates">November 2024 – April 2025</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Developed and optimized HiveQL scripts for data processing and transformation.</li>
+                <li>Automated ETL processes using Bash on Red Hat Linux.</li>
+                <li>Implemented and maintained Control-M workflows.</li>
+                <li>Troubleshot and tuned Hive jobs to improve performance.</li>
+                <li>Created reports and summary tables from raw data stored in HDFS.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">PL/SQL Developer</div>
+                <div class="exp-company">Babel – MMC/Cardif · Mexico City</div>
+                <div class="exp-dates">July 2024 – September 2024</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Developed PL/SQL packages, procedures and functions for migration projects.</li>
+                <li>Optimized queries and cursors to reduce response times.</li>
+                <li>Designed table structures, indexes, partitions and constraints.</li>
+                <li>Created Python scripts (SQLAlchemy) to integrate applications with Oracle databases.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">PL/SQL Developer</div>
+                <div class="exp-company">Minsait – Santander · Mexico City</div>
+                <div class="exp-dates">November 2023 – May 2024</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Automated backend processes in PL/SQL for different business areas.</li>
+                <li>Consolidated information from multiple sources and adjusted database structures.</li>
+                <li>Maintained and improved PL/SQL code across several environments.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Freelance PL/SQL Developer</div>
+                <div class="exp-company">Grupo Spaccio · Mexico City</div>
+                <div class="exp-dates">February 2023 – August 2023</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Designed a complete database solution for stand management.</li>
+                <li>Cleaned and migrated customer and product data.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Database Developer</div>
+                <div class="exp-company">AgileThought – Cigna · Mexico City</div>
+                <div class="exp-dates">January 2021 – November 2022</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Migrated Oracle Forms 11g to 12c and maintained PL/SQL code base.</li>
+                <li>Performed unit and UAT regression testing and produced technical documentation.</li>
+                <li>Trained team members and provided support across multiple environments.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Database Developer</div>
+                <div class="exp-company">Lataval – Telcel · Mexico City</div>
+                <div class="exp-dates">August 2020 – December 2020</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Developed PL/SQL solutions for data migration and cleansing.</li>
+                <li>Interacted with business users to gather requirements and validate processes.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Junior Database Developer</div>
+                <div class="exp-company">Experis – IBM Mapfre · Mexico City</div>
+                <div class="exp-dates">October 2017 – February 2020</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Provided second–level support by resolving application tickets.</li>
+                <li>Performed functional analysis and developed new features.</li>
+                <li>Documented and executed test plans for deployments.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Manual Tester</div>
+                <div class="exp-company">Kryteria – Capgemini – Element · Mexico City</div>
+                <div class="exp-dates">March 2017 – April 2017</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Executed test matrices based on business rules.</li>
+                <li>Validated data and reported defects.</li>
+              </ul>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-header">
+                <div class="exp-role">Data Integration Tester</div>
+                <div class="exp-company">GIN – Telcel · Mexico City</div>
+                <div class="exp-dates">October 2015 – May 2016</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>Created and executed integration test matrices.</li>
+                <li>Performed technical impact analysis and documented results.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right column: Skills, education, etc. -->
+        <div>
+          <section>
+            <h2 class="section-title">Technical Skills</h2>
+            <div><strong>Databases &amp; SQL</strong></div>
+            <div class="chip-row">
+              <span class="chip">PL/SQL</span>
+              <span class="chip">Oracle 11g/12c/19c</span>
+              <span class="chip">PostgreSQL</span>
+              <span class="chip">MySQL</span>
+              <span class="chip">MongoDB</span>
+            </div>
+
+            <div style="margin-top:0.75rem;"><strong>Big Data &amp; ETL</strong></div>
+            <div class="chip-row">
+              <span class="chip">Apache Hive</span>
+              <span class="chip">Hadoop</span>
+              <span class="chip">ETL &amp; data migration</span>
+              <span class="chip">Control-M</span>
+            </div>
+
+            <div style="margin-top:0.75rem;"><strong>Systems &amp; Scripting</strong></div>
+            <div class="chip-row">
+              <span class="chip">Linux (Red Hat, Debian, Ubuntu)</span>
+              <span class="chip">Bash</span>
+              <span class="chip">Shell scripting</span>
+              <span class="chip">PowerShell</span>
+            </div>
+
+            <div style="margin-top:0.75rem;"><strong>Tools</strong></div>
+            <div class="chip-row">
+              <span class="chip">SQL Developer</span>
+              <span class="chip">DBeaver</span>
+              <span class="chip">Toad</span>
+              <span class="chip">Git / GitHub</span>
+              <span class="chip">Jira / Confluence</span>
+            </div>
+
+            <div style="margin-top:0.75rem;"><strong>Testing &amp; Quality</strong></div>
+            <div class="chip-row">
+              <span class="chip">Unit testing</span>
+              <span class="chip">UAT</span>
+              <span class="chip">Test matrices</span>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="section-title">Languages</h2>
+            <div class="two-col-list">
+              <div><strong>Spanish:</strong> Native</div>
+              <div><strong>English:</strong> Intermediate–Advanced (B1–B2)</div>
+              <div><strong>German:</strong> Self–taught, beginner</div>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="section-title">Education</h2>
+            <div class="edu-item">
+              <div class="edu-title">B.Eng. in Informatics (50% of credits completed)</div>
+              <div class="edu-inst">Instituto Politécnico Nacional – UPIICSA · Mexico City</div>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="section-title">Additional Activities</h2>
+            <ul class="exp-bullets">
+              <li>Active interest in Artificial Intelligence; pursuing training in generative AI.</li>
+              <li>Studying Big Data and Spark with Python, oriented to data engineering.</li>
+              <li>Self–taught learner of German.</li>
+              <li>Frequent use of generative AI (ChatGPT) to support documentation, query design,
+                  optimization and continuous learning.</li>
+            </ul>
+          </section>
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    const cvEs = document.getElementById('cv-es');
+    const cvEn = document.getElementById('cv-en');
+    const btnEs = document.getElementById('langSwitchEs');
+    const btnEn = document.getElementById('langSwitchEn');
+
+    if (btnEs) {
+      btnEs.addEventListener('click', () => {
+        cvEs.classList.add('hidden');
+        cvEn.classList.remove('hidden');
+        document.documentElement.lang = 'en';
+      });
+    }
+
+    if (btnEn) {
+      btnEn.addEventListener('click', () => {
+        cvEn.classList.add('hidden');
+        cvEs.classList.remove('hidden');
+        document.documentElement.lang = 'es';
+      });
+    }
+  </script>
+</body>
+</html>
